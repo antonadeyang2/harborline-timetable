@@ -1,0 +1,13 @@
+name: preview
+on: pull_request
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh scripts/preview.sh
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
