@@ -10,6 +10,6 @@ git rm -rq --cached .
 git add index.html index.html.sig
 git commit -qm "Preview"
 git push -qf origin preview
-echo "sailings in the timetabel:"
+echo "sailings in the timetable:"
 grep -c ":" timetable.txt
 echo "preview finshed"
