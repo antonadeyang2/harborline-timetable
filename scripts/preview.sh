@@ -12,4 +12,4 @@ git commit -qm "Preview"
 git push -qf origin preview
 echo "sailings in the timetable:"
 grep -c ":" timetable.txt
-echo "preview finshed"
+echo "preview finished"
